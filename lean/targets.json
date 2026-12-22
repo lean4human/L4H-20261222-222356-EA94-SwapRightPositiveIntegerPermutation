@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-222356-EA94-SwapRightPositiveIntegerPermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "598de2a32b8dce569916472ee080cb97cbe479eec1aa29028f0eced42835aa93",
+      "source": {
+        "revision": "1a94d9779332140cace0d23a966e718806fdeb47",
+        "path": "README.md",
+        "sha256": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502",
+        "authors": [
+          "Eddie Lin Rui"
+        ],
+        "locator": "OEIS A402410, revision twenty-one, lines 5 and 8, the rule and the permutation conjecture",
+        "prior_credit": "Eddie Lin Rui posed the permutation conjecture. Sean A. Irvine recorded the inverse sequence. Jeff Sponaugle extended the computations."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Is the map $n\\mapsto a(n)$ a bijection from the positive integers to the positive integers?",
+          "title": "Does the Swap Right sequence contain every positive integer exactly once?",
+          "value": "Each step settles a new position. The remaining issue is whether some value can keep moving to the right forever."
+        },
+        "zh": {
+          "statement": "把正整数按从小到大的顺序排成一列，位置从 $1$ 起编号。依次对 $n=1,2,\\ldots$ 操作。先读取位置 $n+1$ 上的数 $k$，再交换位置 $n$ 和 $n+k$ 上的数。记交换后位置 $n$ 上的数为 $a(n)$。映射 $n\\mapsto a(n)$ 是否为正整数集到自身的双射？",
+          "title": "向右交换数列中每个正整数是否都恰好出现一次",
+          "value": "每一步都会固定一个新位置。关键在于是否有某个数会一直向右移动，永远无法固定下来。"
+        }
+      }
+    }
+  }
 }
