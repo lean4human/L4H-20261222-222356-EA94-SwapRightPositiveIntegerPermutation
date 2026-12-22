@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "598de2a32b8dce569916472ee080cb97cbe479eec1aa29028f0eced42835aa93",
-      "source": {
-        "revision": "1a94d9779332140cace0d23a966e718806fdeb47",
-        "path": "README.md",
-        "sha256": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502",
-        "authors": [
-          "Eddie Lin Rui"
-        ],
-        "locator": "OEIS A402410, revision twenty-one, lines 5 and 8, the rule and the permutation conjecture",
-        "prior_credit": "Eddie Lin Rui posed the permutation conjecture. Sean A. Irvine recorded the inverse sequence. Jeff Sponaugle extended the computations."
-      },
       "reading": {
         "en": {
           "statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Is the map $n\\mapsto a(n)$ a bijection from the positive integers to the positive integers?",
@@ -35,7 +23,43 @@
           "title": "向右交换数列中每个正整数是否都恰好出现一次",
           "value": "每一步都会固定一个新位置。关键在于是否有某个数会一直向右移动，永远无法固定下来。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both the output indices and the requested values start at one. There is no deadline by which a specified value must occur. A bijection at every finite stage does not by itself establish this conclusion.",
+        "correspondence": {
+          "conclusion": "Every output is positive and each positive integer occurs at exactly one positive index.",
+          "correspondence": "The initial function returns its input. At recursion index t the next position is t plus one. The value at its right neighbor in the old arrangement sets the destination. Both branches read from the same old arrangement and all other positions keep their values. Applying the arrangement after n updates at index n gives the output. Zero is unused. Both the output indices and the requested values start at one. There is no deadline by which a specified value must occur. A bijection at every finite stage does not by itself establish this conclusion.",
+          "definitions": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+          "hypotheses": "No additional hypotheses.",
+          "reviewer": "site-review-AcxEAC1Gxq11YtZGfwPJZ2pxkVGCH0BRmMeDXhXl9d0",
+          "scope": "Both the output indices and the requested values start at one. There is no deadline by which a specified value must occur. A bijection at every finite stage does not by itself establish this conclusion.",
+          "source_statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Is the map $n\\mapsto a(n)$ a bijection from the positive integers to the positive integers?"
+        },
+        "dependencies": "The update is defined by natural recursion without any assumption about convergence. The finite data use finite sets, images and cardinalities.",
+        "domains": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+        "evidence": {
+          "audit_sha256": "e577174e65a753cfb7d55bde9faf37cd59303a37243e447e0ecb3803d8dfcf35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0827311cc4716e7b1ad9d09978fce27ebc3f2633c8e4805e70303d5c6f7f658f"
+        },
+        "nonvacuity": "The recursion defines an arrangement at every finite step. The first three outputs are three, one and seven.",
+        "preparer": "site-publication-1a94d9779332140cace0d23a966e718806fdeb47",
+        "reviewer": "site-review-AcxEAC1Gxq11YtZGfwPJZ2pxkVGCH0BRmMeDXhXl9d0",
+        "source_sha256": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502",
+        "target_digest": "598de2a32b8dce569916472ee080cb97cbe479eec1aa29028f0eced42835aa93"
+      },
+      "source": {
+        "authors": [
+          "Eddie Lin Rui"
+        ],
+        "locator": "OEIS A402410, revision twenty-one, lines 5 and 8, the rule and the permutation conjecture",
+        "path": "README.md",
+        "prior_credit": "Eddie Lin Rui posed the permutation conjecture. Sean A. Irvine recorded the inverse sequence. Jeff Sponaugle extended the computations.",
+        "revision": "1a94d9779332140cace0d23a966e718806fdeb47",
+        "sha256": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502"
+      },
+      "state": "ready",
+      "target_digest": "598de2a32b8dce569916472ee080cb97cbe479eec1aa29028f0eced42835aa93"
     }
   }
 }
