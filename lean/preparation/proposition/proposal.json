@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "start with the positive integers in order",
+      "id": "start",
+      "lean_fragment": "(fun i => i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at step n",
+      "id": "index",
+      "lean_fragment": "let n := t + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where k is the integer as position n+1",
+      "id": "neighbor",
+      "lean_fragment": "old (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positions n and n+k",
+      "id": "destination",
+      "lean_fragment": "let dest := n + old (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "swap the integers in positions n and n+k",
+      "id": "swap",
+      "lean_fragment": "if i = n then old dest else if i = dest then old n else old i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the resulting integer in position n is a(n)",
+      "id": "read",
+      "lean_fragment": "rightArrangement n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutation of the positive integers",
+      "id": "positive",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → 1 ≤ rightOutput n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is a permutation of the positive integers",
+      "id": "onto",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ rightOutput n = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is a permutation of the positive integers",
+      "id": "unique",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j → rightOutput j = m → j = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a94d9779332140cace0d23a966e718806fdeb47",
+  "reading": {
+    "en": {
+      "contribution": "Each step settles a new position. The remaining issue is whether some value can keep moving to the right forever.",
+      "credit": "Eddie Lin Rui posed the permutation conjecture. Sean A. Irvine recorded the inverse sequence. Jeff Sponaugle extended the computations.",
+      "motivation": "Every finite set of swaps rearranges all the integers. Does reading just the settled positions eventually recover every integer?",
+      "statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Is the map $n\\mapsto a(n)$ a bijection from the positive integers to the positive integers?",
+      "title": "Does the Swap Right sequence contain every positive integer exactly once?"
+    },
+    "zh": {
+      "contribution": "每一步都会固定一个新位置。关键在于是否有某个数会一直向右移动，永远无法固定下来。",
+      "credit": "Eddie Lin Rui 提出排列猜想，Sean A. Irvine 记录了逆序列，Jeff Sponaugle 扩大了计算范围。",
+      "motivation": "有限次交换后所有正整数都还在。若每次只读刚固定下来的位置，能否最终读到每个正整数？",
+      "statement": "把正整数按从小到大的顺序排成一列，位置从 $1$ 起编号。依次对 $n=1,2,\\ldots$ 操作。先读取位置 $n+1$ 上的数 $k$，再交换位置 $n$ 和 $n+k$ 上的数。记交换后位置 $n$ 上的数为 $a(n)$。映射 $n\\mapsto a(n)$ 是否为正整数集到自身的双射？",
+      "title": "向右交换数列中每个正整数是否都恰好出现一次"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-222356-EA94-SwapRightPositiveIntegerPermutation",
+  "review_scope": {
+    "boundary_cases": "Both the output indices and the requested values start at one. There is no deadline by which a specified value must occur. A bijection at every finite stage does not by itself establish this conclusion.",
+    "correspondence": {
+      "conclusion": "Every output is positive and each positive integer occurs at exactly one positive index.",
+      "correspondence": "The initial function returns its input. At recursion index t the next position is t plus one. The value at its right neighbor in the old arrangement sets the destination. Both branches read from the same old arrangement and all other positions keep their values. Applying the arrangement after n updates at index n gives the output. Zero is unused. Both the output indices and the requested values start at one. There is no deadline by which a specified value must occur. A bijection at every finite stage does not by itself establish this conclusion.",
+      "definitions": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+      "hypotheses": "No additional hypotheses.",
+      "reviewer": "site-review-AcxEAC1Gxq11YtZGfwPJZ2pxkVGCH0BRmMeDXhXl9d0",
+      "scope": "Both the output indices and the requested values start at one. There is no deadline by which a specified value must occur. A bijection at every finite stage does not by itself establish this conclusion.",
+      "source_statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Is the map $n\\mapsto a(n)$ a bijection from the positive integers to the positive integers?"
+    },
+    "dependencies": "The update is defined by natural recursion without any assumption about convergence. The finite data use finite sets, images and cardinalities.",
+    "domains": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+    "nonvacuity": "The recursion defines an arrangement at every finite step. The first three outputs are three, one and seven.",
+    "preparer": "site-publication-1a94d9779332140cace0d23a966e718806fdeb47",
+    "reviewer": "site-review-AcxEAC1Gxq11YtZGfwPJZ2pxkVGCH0BRmMeDXhXl9d0",
+    "source_sha256": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502",
+    "target_digest": "598de2a32b8dce569916472ee080cb97cbe479eec1aa29028f0eced42835aa93"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eddie Lin Rui"
+    ],
+    "locator": "OEIS A402410, revision twenty-one, lines 5 and 8, the rule and the permutation conjecture",
+    "path": "README.md",
+    "prior_credit": "Eddie Lin Rui posed the permutation conjecture. Sean A. Irvine recorded the inverse sequence. Jeff Sponaugle extended the computations.",
+    "revision": "1a94d9779332140cace0d23a966e718806fdeb47",
+    "sha256": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502"
+  },
+  "source_digest": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502",
+  "sources": {
+    "README.md": {
+      "sha256": "124177d19e95be08b3608d105cee4787f561a193476496661f2d6100b56b7502"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Basic\n\ndef rightArrangement : ℕ → ℕ → ℕ :=\n  Nat.rec (motive := fun _ => ℕ → ℕ) (fun i => i) (fun t old i =>\n    let n := t + 1\n    let dest := n + old (n + 1)\n    if i = n then old dest else if i = dest then old n else old i)\n\ndef rightOutput (n : ℕ) : ℕ := rightArrangement n n\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → 1 ≤ rightOutput n) ∧\n  ∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ rightOutput n = m ∧\n    ∀ j : ℕ, 1 ≤ j → rightOutput j = m → j = n\n",
+    "state": "preparing",
+    "target_digest": "598de2a32b8dce569916472ee080cb97cbe479eec1aa29028f0eced42835aa93"
+  },
+  "target_id": "proposition"
+}
